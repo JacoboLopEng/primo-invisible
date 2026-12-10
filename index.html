@@ -89,7 +89,7 @@ footer a{color:inherit}
     <section class="card" id="formCard">
       <div id="myCode"></div>
       <h2 id="formTitle">Apúntate</h2>
-      <p class="sub">Escribe tu nombre y 4 cosas que te harían ilusión por unos 20 €. Puedes añadir un enlace si quieres. Puedes cambiar la lista cuando quieras, también después del sorteo.</p>
+      <p class="sub">Escribe tu nombre y hasta 4 cosas que te harían ilusión por unos 20 €. Puedes añadir un enlace si quieres. Puedes cambiar la lista cuando quieras, también después del sorteo.</p>
       <form id="form">
         <label for="name">Tu nombre</label>
         <input id="name" maxlength="40" autocomplete="given-name" placeholder="Cómo te llaman en la familia">
@@ -173,7 +173,7 @@ function renderMe(){
     status('Te apuntaste después del sorteo. Avisa al organizador para que lo repita.');
   }else{
     tag.innerHTML=`<small>Aún no hay sorteo</small><strong>¿Quién será?</strong><span class="hint">${ficha?'Ya estás dentro':'Apúntate abajo'}</span>`;
-    status(ficha?'Perfecto, estás dentro. Cuando estén todos se hará el sorteo; vuelve a entrar aquí para ver a quién te toca.':'Escribe tu nombre y tus 4 deseos para entrar en el sorteo.');
+    status(ficha?'Perfecto, estás dentro. Cuando estén todos se hará el sorteo; vuelve a entrar aquí para ver a quién te toca.':'Escribe tu nombre y tus deseos (hasta 4) para entrar en el sorteo.');
   }
 }
 function fill(f){
@@ -193,7 +193,7 @@ async function loadList(){
   try{
     const l=await rpc('lista_primos');
     $('#count').textContent=l.length?`${l.length} ${l.length===1?'primo apuntado':'primos apuntados'}.`:'Nadie todavía. ¡Sé el primero!';
-    $('#people').innerHTML=l.map(p=>`<li><span class="n">${esc(p.nombre)}</span><span class="pill ${p.n>=4?'ok':''}">${p.n>=4?'Lista completa':p.n+'/4 deseos'}</span></li>`).join('');
+    $('#people').innerHTML=l.map(p=>`<li><span class="n">${esc(p.nombre)}</span><span class="pill ${p.n?'ok':''}">${p.n?p.n+(p.n===1?' deseo':' deseos'):'Sin lista'}</span></li>`).join('');
   }catch(e){$('#count').textContent='No se pudo cargar la lista.'}
 }
 
@@ -203,7 +203,7 @@ $('#form').onsubmit=async e=>{
   const deseos=[1,2,3,4].map(i=>({t:$('#w'+i).value.trim(),l:$('#l'+i).value.trim()})).filter(x=>x.t);
   const m=$('#formMsg');
   if(!nombre){m.textContent='Falta tu nombre.';return}
-  if(deseos.length<4){m.textContent=`Llevas ${deseos.length} de 4 deseos.`;return}
+  if(!deseos.length){m.textContent='Pon al menos un deseo.';return}
   $('#save').disabled=true;m.textContent='Guardando…';
   try{
     if(code){await rpc('actualizar',{p_codigo:code,p_nombre:nombre,p_deseos:deseos});m.textContent='¡Guardado!'}
@@ -228,7 +228,7 @@ async function loadAdmin(){
     const hecho=l.some(p=>p.en_sorteo),fuera=l.filter(p=>!p.en_sorteo);
     $('#draw').textContent=hecho?'Repetir el sorteo':'Hacer el sorteo';$('#undraw').hidden=!hecho;
     $('#drawWarn').innerHTML=hecho&&fuera.length?`<div class="warn">${esc(fuera.map(p=>p.nombre).join(', '))} no ${fuera.length>1?'están':'está'} en el sorteo. Repítelo para incluir${fuera.length>1?'los':'lo'}.</div>`:'';
-    $('#adminList').innerHTML=l.map(p=>`<li><span class="n">${esc(p.nombre)}</span><span class="mono">${esc(p.codigo)}</span><span class="pill ${p.n>=4?'ok':''}">${p.n}/4</span><button class="sec" data-del="${esc(p.id)}" type="button">Quitar</button></li>`).join('')||'<li class="msg">Nadie apuntado.</li>';
+    $('#adminList').innerHTML=l.map(p=>`<li><span class="n">${esc(p.nombre)}</span><span class="mono">${esc(p.codigo)}</span><span class="pill ${p.n?'ok':''}">${p.n} ${p.n===1?'deseo':'deseos'}</span><button class="sec" data-del="${esc(p.id)}" type="button">Quitar</button></li>`).join('')||'<li class="msg">Nadie apuntado.</li>';
   }catch(e){$('#adminBody').hidden=true;$('#adminMsg').textContent=errText(e)}
 }
 $('#pinBtn').onclick=()=>{pin=$('#pin').value;loadAdmin()};

@@ -1,6 +1,6 @@
 # Primo invisible 2026
 
-Web para el primo invisible (presupuesto 20 €). Cada primo se apunta con su nombre y 4 deseos, recibe un código de 6 letras para volver a entrar, y cuando el organizador hace el sorteo ve a quién le ha tocado y su lista. No hace falta cuenta.
+Web para el primo invisible (presupuesto 20 €). Cada primo se apunta con su nombre y hasta 4 deseos, recibe un código de 6 letras para volver a entrar, y cuando el organizador hace el sorteo ve a quién le ha tocado y su lista. No hace falta cuenta.
 
 ## Puesta en marcha (unos 5 minutos)
 
