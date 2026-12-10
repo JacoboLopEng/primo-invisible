@@ -16,7 +16,7 @@ Abre la web con `#admin` al final (`.../primo-invisible/#admin`) y entra con el 
 
 - **Hacer el sorteo**: una sola cadena aleatoria, nadie se toca a sí mismo. Se puede repetir si alguien se apunta tarde.
 - Ver el **código** de cada primo por si alguien lo pierde.
-- **Quitar** a alguien.
+- **Quitar** a alguien. Cada primo también puede borrarse a sí mismo desde su ficha.
 
 ## Privacidad
 

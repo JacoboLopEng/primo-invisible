@@ -127,6 +127,15 @@ create or replace function public.borrar_primo(p_pin text, p_id uuid) returns vo
 language plpgsql security definer set search_path = public as $$
 begin perform _admin(p_pin); delete from primos where id = p_id; end $$;
 
+-- Cada primo puede borrarse a sí mismo con su código
+create or replace function public.borrarme(p_codigo text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  delete from primos where codigo = upper(trim(p_codigo));
+  if not found then raise exception 'Código no válido'; end if;
+end $$;
+grant execute on function public.borrarme(text) to anon;
+
 -- 4. Permisos ------------------------------------------------------------
 revoke execute on function public._codigo(), public._deseos(jsonb), public._admin(text) from public, anon, authenticated;
 grant execute on function

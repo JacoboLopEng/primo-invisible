@@ -160,8 +160,15 @@ function renderMe(){
   const tag=$('#tag');tag.classList.remove('on');tag.disabled=true;tag.onclick=null;
   $('#joinBox').hidden=!!ficha;
   if(ficha){
-    $('#myCode').innerHTML=`<div class="code"><b>${esc(code)}</b><span>Tu código. Guárdalo: te sirve para entrar desde otro móvil o si se borra el navegador.</span><button class="sec" id="logout" type="button">Salir</button></div>`;
+    $('#myCode').innerHTML=`<div class="code"><b>${esc(code)}</b><span>Tu código. Guárdalo: te sirve para entrar desde otro móvil o si se borra el navegador.</span><button class="sec" id="logout" type="button">Salir</button></div><div class="row" style="margin:0 0 10px"><button class="sec" id="delMe" type="button">Borrarme del primo invisible</button></div>`;
     $('#logout').onclick=()=>{store.set(null);code=null;ficha=null;fill(null);renderMe()};
+    $('#delMe').onclick=async()=>{
+      const b=$('#delMe');
+      if(!b.dataset.sure){b.dataset.sure='1';b.textContent=ficha.sorteo?'¿Seguro? Ya hay sorteo: habrá que repetirlo. Toca otra vez':'¿Seguro? Se borra tu lista. Toca otra vez';return}
+      b.disabled=true;
+      try{await rpc('borrarme',{p_codigo:code});store.set(null);code=null;ficha=null;fill(null);renderMe();loadList();$('#formMsg').textContent='Te has borrado. Puedes volver a apuntarte cuando quieras.'}
+      catch(e){b.disabled=false;$('#formMsg').textContent=errText(e)}
+    };
     $('#formTitle').textContent='Tu lista de deseos';$('#save').textContent='Guardar cambios';
   }else{$('#myCode').innerHTML='';$('#formTitle').textContent='Apúntate';$('#save').textContent='Apuntarme'}
   if(ficha&&ficha.primo){
