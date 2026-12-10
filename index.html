@@ -110,7 +110,7 @@ footer a{color:inherit}
 
     <section class="card" id="admin" hidden>
       <h3>Panel del organizador</h3>
-      <p class="sub">Con tu PIN puedes hacer el sorteo, ver los códigos de cada uno (por si alguien lo pierde) y quitar a gente.</p>
+      <p class="sub">Con tu PIN puedes hacer el sorteo, quitar a gente y darle un código nuevo a quien pierda el suyo. Aquí nunca se ve quién le toca a quién.</p>
       <div class="join"><input id="pin" type="password" autocomplete="off" placeholder="PIN"><button class="sec" id="pinBtn" type="button">Entrar</button></div>
       <div id="adminBody" hidden>
         <div id="drawWarn"></div>
@@ -235,7 +235,7 @@ async function loadAdmin(){
     const hecho=l.some(p=>p.en_sorteo),fuera=l.filter(p=>!p.en_sorteo);
     $('#draw').textContent=hecho?'Repetir el sorteo':'Hacer el sorteo';$('#undraw').hidden=!hecho;
     $('#drawWarn').innerHTML=hecho&&fuera.length?`<div class="warn">${esc(fuera.map(p=>p.nombre).join(', '))} no ${fuera.length>1?'están':'está'} en el sorteo. Repítelo para incluir${fuera.length>1?'los':'lo'}.</div>`:'';
-    $('#adminList').innerHTML=l.map(p=>`<li><span class="n">${esc(p.nombre)}</span><span class="mono">${esc(p.codigo)}</span><span class="pill ${p.n?'ok':''}">${p.n} ${p.n===1?'deseo':'deseos'}</span><button class="sec" data-del="${esc(p.id)}" type="button">Quitar</button></li>`).join('')||'<li class="msg">Nadie apuntado.</li>';
+    $('#adminList').innerHTML=l.map(p=>`<li><span class="n">${esc(p.nombre)}</span><span class="pill ${p.n?'ok':''}">${p.n} ${p.n===1?'deseo':'deseos'}</span><button class="sec" data-new="${esc(p.id)}" data-name="${esc(p.nombre)}" type="button">Nuevo código</button><button class="sec" data-del="${esc(p.id)}" type="button">Quitar</button></li>`).join('')||'<li class="msg">Nadie apuntado.</li>';
   }catch(e){$('#adminBody').hidden=true;$('#adminMsg').textContent=errText(e)}
 }
 $('#pinBtn').onclick=()=>{pin=$('#pin').value;loadAdmin()};
@@ -251,7 +251,14 @@ $('#undraw').onclick=async()=>{
   try{await rpc('borrar_sorteo',{p_pin:pin});loadAdmin();loadList();loadMe()}catch(e){$('#adminMsg').textContent=errText(e)}
 };
 $('#adminList').onclick=async e=>{
-  const b=e.target.closest('button[data-del]');if(!b)return;
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.new){
+    if(!b.dataset.sure){b.dataset.sure='1';b.textContent='¿Seguro? Su código viejo dejará de valer';return}
+    try{const c=await rpc('nuevo_codigo',{p_pin:pin,p_id:b.dataset.new});$('#adminMsg').textContent=`Nuevo código de ${b.dataset.name}: ${c}. Mándaselo sin entrar tú con él.`;loadAdmin()}
+    catch(err){$('#adminMsg').textContent=errText(err)}
+    return;
+  }
+  if(!b.dataset.del)return;
   if(!b.dataset.sure){b.dataset.sure='1';b.textContent='¿Seguro?';return}
   try{await rpc('borrar_primo',{p_pin:pin,p_id:b.dataset.del});loadAdmin();loadList()}catch(err){$('#adminMsg').textContent=errText(err)}
 };

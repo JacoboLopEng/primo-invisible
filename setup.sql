@@ -95,14 +95,26 @@ language sql stable security definer set search_path = public as $$
   from primos p order by lower(p.nombre)
 $$;
 
-create or replace function public.admin_lista(p_pin text)
-returns table (id uuid, nombre text, codigo text, n int, en_sorteo boolean)
+create function public.admin_lista(p_pin text)
+returns table (id uuid, nombre text, n int, en_sorteo boolean)
 language plpgsql security definer set search_path = public as $$
 begin
   perform _admin(p_pin);
-  return query select p.id, p.nombre, p.codigo, jsonb_array_length(p.deseos),
+  return query select p.id, p.nombre, jsonb_array_length(p.deseos),
                       exists (select 1 from sorteo s where s.da = p.id)
                from primos p order by lower(p.nombre);
+end $$;
+
+-- Si alguien pierde su código, el organizador le genera uno nuevo
+create or replace function public.nuevo_codigo(p_pin text, p_id uuid) returns text
+language plpgsql security definer set search_path = public as $$
+declare c text;
+begin
+  perform _admin(p_pin);
+  c := _codigo();
+  update primos set codigo = c where id = p_id;
+  if not found then raise exception 'Ese primo ya no existe'; end if;
+  return c;
 end $$;
 
 create or replace function public.hacer_sorteo(p_pin text) returns int
@@ -141,5 +153,5 @@ revoke execute on function public._codigo(), public._deseos(jsonb), public._admi
 grant execute on function
   public.apuntarse(text, jsonb), public.actualizar(text, text, jsonb), public.mi_ficha(text),
   public.lista_primos(), public.admin_lista(text), public.hacer_sorteo(text),
-  public.borrar_sorteo(text), public.borrar_primo(text, uuid)
+  public.borrar_sorteo(text), public.borrar_primo(text, uuid), public.nuevo_codigo(text, uuid)
 to anon;

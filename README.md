@@ -15,9 +15,9 @@ Web para el primo invisible (presupuesto 20 €). Cada primo se apunta con su no
 Abre la web con `#admin` al final (`.../primo-invisible/#admin`) y entra con el PIN. Desde ahí:
 
 - **Hacer el sorteo**: una sola cadena aleatoria, nadie se toca a sí mismo. Se puede repetir si alguien se apunta tarde.
-- Ver el **código** de cada primo por si alguien lo pierde.
+- Dar un **código nuevo** a quien pierda el suyo. El organizador nunca ve los códigos ni quién le toca a quién.
 - **Quitar** a alguien. Cada primo también puede borrarse a sí mismo desde su ficha.
 
 ## Privacidad
 
-Las tablas no se pueden leer directamente: todo pasa por funciones de la base de datos. Cada primo solo ve su emparejamiento con su código. El organizador puede ver los códigos, así que técnicamente podría consultar cualquier emparejamiento.
+Las tablas no se pueden leer directamente: todo pasa por funciones de la base de datos. Cada primo solo ve su emparejamiento con su código. El sorteo es anónimo también para el organizador: solo podría verlo entrando en la base de datos de Supabase.
