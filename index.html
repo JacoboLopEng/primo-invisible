@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primo invisible 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+// ⚙️ Configuración: pega aquí los datos de tu proyecto de Supabase (Project Settings > API)
+window.CONFIG = {
+  SUPABASE_URL: 'https://phnpzwsxwxkzzibksiyf.supabase.co',
+  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBobnB6d3N4d3hrenppYmtzaXlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4OTk0ODQsImV4cCI6MjExMjQ3NTQ4NH0.aYCoOA-JtrlGKNQiU30kc5Fv8C6JRHoDfUJlzH_v0rA'
+};
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#a51d33;--deep:#7d1326;--paper:light-dark(#fff,#1d1416);--ink:light-dark(#2a0d12,#f6e9eb);--soft:light-dark(#7a5960,#bfa3a8);--gold:#e9b44c;--line:light-dark(#ecdadd,#3a2528)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:720px;margin:0 auto}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;min-height:44px;padding:0 18px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.tag:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{text-align:center;padding-bottom:0;background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.14),transparent 60%)}
+.hero h1{font-size:clamp(34px,7vw,52px);font-weight:700}
+.budget{display:inline-block;margin-top:12px;background:var(--gold);color:#3a1a00;font-weight:800;border-radius:99px;padding:4px 14px;white-space:nowrap}
+.note{color:rgba(255,255,255,.88);max-width:520px;margin:10px auto 0}
+.stage{position:relative;height:clamp(300px,52vw,380px);margin-top:8px}
+.cord{position:absolute;left:50%;top:0;height:70px;width:3px;background:var(--gold);transform:translateX(-50%)}
+.tag{position:absolute;left:50%;top:60px;width:min(340px,86vw);transform:translateX(-50%) rotate(-3deg);transform-origin:50% 0;background:var(--paper);color:var(--ink);border-radius:18px 18px 22px 22px;padding:46px 24px 26px;box-shadow:0 18px 0 -6px var(--deep),0 24px 40px rgba(0,0,0,.25);animation:sway 5s ease-in-out infinite;font:inherit;text-align:center}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 4px var(--gold)}
+.tag:disabled{opacity:1}.tag.on{cursor:pointer}
+.tag small{display:block;color:var(--soft);font-weight:600}
+.tag strong{display:block;font:600 clamp(32px,8vw,46px)/1.05 Fredoka,sans-serif;color:var(--bg);margin:6px 0 10px;overflow-wrap:anywhere}
+.tag .hint{display:inline-block;background:var(--bg);color:#fff;border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card+.card{margin-top:20px}
+.card h2{font-size:32px;color:var(--bg)}
+.card h3{font-size:22px;color:var(--bg)}
+p.sub{color:var(--soft);margin:6px 0 18px}
+label{display:block;font-weight:800;font-size:15px;margin:14px 0 6px}
+input,textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:44px}
+.wish{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:12px}
+.wish b{grid-row:span 2;align-self:start;width:36px;height:36px;border-radius:50%;background:var(--bg);color:#fff;display:grid;place-items:center;font-family:Fredoka}
+.wish input+input{font-size:15px;min-height:40px;border-style:dashed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.pri{background:var(--bg);color:#fff}.sec{background:var(--line);color:var(--ink)}
+.msg{font-weight:700;color:var(--soft)}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#fff3d6;color:#4a2e00;border-radius:16px;padding:14px 16px;margin-bottom:6px}
+.code b{font:700 26px Fredoka,sans-serif;letter-spacing:.12em}
+.code span{flex:1 1 200px;font-size:14px}
+.join{display:flex;gap:10px;margin-top:8px}.join input{flex:1;text-transform:uppercase}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .n{font-weight:800;flex:1 1 140px;overflow-wrap:anywhere}
+.pill{font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;white-space:nowrap;background:var(--line);color:var(--soft)}
+.pill.ok{background:#e9f6ec;color:#1d6b35}
+.list button{min-height:36px;padding:0 12px;font-size:14px}
+.mono{font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.08em}
+.warn{background:#fff3d6;color:#6b4300;border-radius:12px;padding:10px 12px;font-weight:700;margin-top:12px}
+.ov{position:fixed;inset:0;background:rgba(30,4,10,.6);display:grid;place-items:center;padding:16px;z-index:9}
+.ov[hidden]{display:none}
+.modal{background:var(--paper);color:var(--ink);border-radius:22px;width:min(480px,100%);max-height:90vh;overflow:auto;padding:26px}
+.modal h2{font-size:34px;color:var(--bg);overflow-wrap:anywhere}
+.modal ol{padding-left:22px;margin:16px 0}.modal li{margin:10px 0;font-size:17px;overflow-wrap:anywhere}
+.modal a{color:var(--bg);font-weight:800}
+footer{text-align:center;color:rgba(255,255,255,.7);font-size:14px;padding:0 16px 32px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <h1>Primo invisible 2026</h1>
+  <span class="budget">Presupuesto: 20 €</span>
+  <p class="note" id="status">Cargando…</p>
+  <div class="stage"><div class="cord"></div>
+    <button class="tag" id="tag" type="button" disabled><small>Aún no hay sorteo</small><strong>¿Quién será?</strong><span class="hint">Apúntate abajo</span></button>
+  </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+  <div class="wrap">
+    <section class="card" id="formCard">
+      <div id="myCode"></div>
+      <h2 id="formTitle">Apúntate</h2>
+      <p class="sub">Escribe tu nombre y 4 cosas que te harían ilusión por unos 20 €. Puedes añadir un enlace si quieres. Puedes cambiar la lista cuando quieras, también después del sorteo.</p>
+      <form id="form">
+        <label for="name">Tu nombre</label>
+        <input id="name" maxlength="40" autocomplete="given-name" placeholder="Cómo te llaman en la familia">
+        <div id="wishes"></div>
+        <div class="row"><button class="pri" type="submit" id="save">Apuntarme</button><span class="msg" id="formMsg" aria-live="polite"></span></div>
+      </form>
+      <div id="joinBox">
+        <label for="joinCode">¿Ya te apuntaste en otro móvil? Entra con tu código</label>
+        <div class="join"><input id="joinCode" maxlength="6" autocomplete="off" placeholder="ABC123"><button class="sec" id="joinBtn" type="button">Entrar</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Apuntados</h2>
+      <p class="sub" id="count">Cargando…</p>
+      <ul class="list" id="people"></ul>
+    </section>
+
+    <section class="card" id="admin" hidden>
+      <h3>Panel del organizador</h3>
+      <p class="sub">Con tu PIN puedes hacer el sorteo, ver los códigos de cada uno (por si alguien lo pierde) y quitar a gente.</p>
+      <div class="join"><input id="pin" type="password" autocomplete="off" placeholder="PIN"><button class="sec" id="pinBtn" type="button">Entrar</button></div>
+      <div id="adminBody" hidden>
+        <div id="drawWarn"></div>
+        <div class="row"><button class="pri" id="draw" type="button">Hacer el sorteo</button><button class="sec" id="undraw" type="button">Borrar sorteo</button></div>
+        <ul class="list" id="adminList" style="margin-top:14px"></ul>
+      </div>
+      <p class="msg" id="adminMsg" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<footer>Organizador: abre <a href="#admin">esta página con #admin</a> al final de la dirección.</footer>
+
+<div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <p class="msg" style="margin:0">Te ha tocado</p><h2 id="mTitle"></h2><div id="mBody"></div>
+  <button class="sec" id="close" type="button">Cerrar</button>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='primo-invisible-codigo';
+const store={get(){try{return localStorage.getItem(KEY)}catch(e){return null}},set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}};
+const status=t=>{$('#status').textContent=t};
+const errText=e=>(e&&e.message)||'Algo ha fallado';
+
+$('#wishes').innerHTML=[1,2,3,4].map(i=>`<div class="wish"><b>${i}</b><input id="w${i}" maxlength="90" placeholder="Deseo ${i}" aria-label="Deseo ${i}"><input id="l${i}" maxlength="300" inputmode="url" placeholder="Enlace (opcional)" aria-label="Enlace del deseo ${i}"></div>`).join('');
+
+if(!window.supabase||CONFIG.SUPABASE_URL.includes('TU-PROYECTO')){status('Falta configurar Supabase en index.html (mira el README).');throw new Error('config')}
+const sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
+const rpc=async(fn,args)=>{const{data,error}=await sb.rpc(fn,args||{});if(error)throw error;return data};
+
+let code=store.get(),ficha=null,pin='';
+
+function wishHtml(d){
+  const w=(d||[]).filter(x=>x&&x.t);
+  if(!w.length)return '<p class="msg">Todavía no ha escrito su lista. Vuelve a mirar más tarde.</p>';
+  return '<ol>'+w.map(x=>{const l=String(x.l||'').trim();return `<li>${esc(x.t)}${l.startsWith('https://')?` · <a href="${esc(l)}" target="_blank" rel="noopener">ver</a>`:''}</li>`}).join('')+'</ol>';
+}
+function openList(p){$('#mTitle').textContent=p.nombre;$('#mBody').innerHTML=wishHtml(p.deseos);$('#ov').hidden=false;$('#close').focus()}
+$('#close').onclick=()=>{$('#ov').hidden=true};
+$('#ov').onclick=e=>{if(e.target.id==='ov')$('#ov').hidden=true};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').hidden=true});
+
+function renderMe(){
+  const tag=$('#tag');tag.classList.remove('on');tag.disabled=true;tag.onclick=null;
+  $('#joinBox').hidden=!!ficha;
+  if(ficha){
+    $('#myCode').innerHTML=`<div class="code"><b>${esc(code)}</b><span>Tu código. Guárdalo: te sirve para entrar desde otro móvil o si se borra el navegador.</span><button class="sec" id="logout" type="button">Salir</button></div>`;
+    $('#logout').onclick=()=>{store.set(null);code=null;ficha=null;fill(null);renderMe()};
+    $('#formTitle').textContent='Tu lista de deseos';$('#save').textContent='Guardar cambios';
+  }else{$('#myCode').innerHTML='';$('#formTitle').textContent='Apúntate';$('#save').textContent='Apuntarme'}
+  if(ficha&&ficha.primo){
+    tag.innerHTML=`<small>Te ha tocado</small><strong>${esc(ficha.primo.nombre)}</strong><span class="hint">Toca para ver su lista</span>`;
+    tag.disabled=false;tag.classList.add('on');tag.onclick=()=>openList(ficha.primo);
+    status('¡Sorteo hecho! Que no se entere nadie.');
+  }else if(ficha&&ficha.sorteo){
+    tag.innerHTML='<small>Sorteo hecho</small><strong>Sin primo</strong><span class="hint">Te apuntaste tarde</span>';
+    status('Te apuntaste después del sorteo. Avisa al organizador para que lo repita.');
+  }else{
+    tag.innerHTML=`<small>Aún no hay sorteo</small><strong>¿Quién será?</strong><span class="hint">${ficha?'Ya estás dentro':'Apúntate abajo'}</span>`;
+    status(ficha?'Perfecto, estás dentro. Cuando estén todos se hará el sorteo; vuelve a entrar aquí para ver a quién te toca.':'Escribe tu nombre y tus 4 deseos para entrar en el sorteo.');
+  }
+}
+function fill(f){
+  $('#name').value=f?f.nombre:'';
+  for(let i=1;i<=4;i++){const x=f&&f.deseos[i-1];$('#w'+i).value=x?x.t:'';$('#l'+i).value=x?x.l:''}
+}
+async function loadMe(){
+  if(!code){ficha=null;renderMe();return}
+  try{
+    ficha=await rpc('mi_ficha',{p_codigo:code});
+    if(!ficha){store.set(null);code=null;status('Ese código ya no existe. Apúntate de nuevo.')}
+    else fill(ficha);
+  }catch(e){status('No se pudo cargar tu ficha. Recarga la página.')}
+  renderMe();
+}
+async function loadList(){
+  try{
+    const l=await rpc('lista_primos');
+    $('#count').textContent=l.length?`${l.length} ${l.length===1?'primo apuntado':'primos apuntados'}.`:'Nadie todavía. ¡Sé el primero!';
+    $('#people').innerHTML=l.map(p=>`<li><span class="n">${esc(p.nombre)}</span><span class="pill ${p.n>=4?'ok':''}">${p.n>=4?'Lista completa':p.n+'/4 deseos'}</span></li>`).join('');
+  }catch(e){$('#count').textContent='No se pudo cargar la lista.'}
+}
+
+$('#form').onsubmit=async e=>{
+  e.preventDefault();
+  const nombre=$('#name').value.trim();
+  const deseos=[1,2,3,4].map(i=>({t:$('#w'+i).value.trim(),l:$('#l'+i).value.trim()})).filter(x=>x.t);
+  const m=$('#formMsg');
+  if(!nombre){m.textContent='Falta tu nombre.';return}
+  if(deseos.length<4){m.textContent=`Llevas ${deseos.length} de 4 deseos.`;return}
+  $('#save').disabled=true;m.textContent='Guardando…';
+  try{
+    if(code){await rpc('actualizar',{p_codigo:code,p_nombre:nombre,p_deseos:deseos});m.textContent='¡Guardado!'}
+    else{const r=await rpc('apuntarse',{p_nombre:nombre,p_deseos:deseos});code=r.codigo;store.set(code);m.textContent='¡Apuntado! Apunta tu código.'}
+    await loadMe();loadList();
+  }catch(err){m.textContent=errText(err)}
+  $('#save').disabled=false;
+};
+$('#joinBtn').onclick=async()=>{
+  const c=$('#joinCode').value.trim().toUpperCase();if(!c)return;
+  try{const f=await rpc('mi_ficha',{p_codigo:c});if(!f){$('#formMsg').textContent='Código no válido.';return}code=c;store.set(c);ficha=f;fill(f);renderMe();$('#joinCode').value=''}
+  catch(e){$('#formMsg').textContent='No se pudo comprobar el código.'}
+};
+
+// Organizador
+function showAdmin(){$('#admin').hidden=location.hash!=='#admin';if(!$('#admin').hidden)$('#admin').scrollIntoView()}
+window.addEventListener('hashchange',showAdmin);showAdmin();
+async function loadAdmin(){
+  try{
+    const l=await rpc('admin_lista',{p_pin:pin});
+    $('#adminBody').hidden=false;$('#adminMsg').textContent='';
+    const hecho=l.some(p=>p.en_sorteo),fuera=l.filter(p=>!p.en_sorteo);
+    $('#draw').textContent=hecho?'Repetir el sorteo':'Hacer el sorteo';$('#undraw').hidden=!hecho;
+    $('#drawWarn').innerHTML=hecho&&fuera.length?`<div class="warn">${esc(fuera.map(p=>p.nombre).join(', '))} no ${fuera.length>1?'están':'está'} en el sorteo. Repítelo para incluir${fuera.length>1?'los':'lo'}.</div>`:'';
+    $('#adminList').innerHTML=l.map(p=>`<li><span class="n">${esc(p.nombre)}</span><span class="mono">${esc(p.codigo)}</span><span class="pill ${p.n>=4?'ok':''}">${p.n}/4</span><button class="sec" data-del="${esc(p.id)}" type="button">Quitar</button></li>`).join('')||'<li class="msg">Nadie apuntado.</li>';
+  }catch(e){$('#adminBody').hidden=true;$('#adminMsg').textContent=errText(e)}
+}
+$('#pinBtn').onclick=()=>{pin=$('#pin').value;loadAdmin()};
+$('#draw').onclick=async()=>{
+  $('#draw').disabled=true;
+  try{const n=await rpc('hacer_sorteo',{p_pin:pin});$('#adminMsg').textContent=`¡Sorteo hecho entre ${n} primos!`;loadAdmin();loadList();loadMe()}
+  catch(e){$('#adminMsg').textContent=errText(e)}
+  $('#draw').disabled=false;
+};
+$('#undraw').onclick=async()=>{
+  const b=$('#undraw');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='¿Seguro? Toca otra vez';return}
+  delete b.dataset.sure;b.textContent='Borrar sorteo';
+  try{await rpc('borrar_sorteo',{p_pin:pin});loadAdmin();loadList();loadMe()}catch(e){$('#adminMsg').textContent=errText(e)}
+};
+$('#adminList').onclick=async e=>{
+  const b=e.target.closest('button[data-del]');if(!b)return;
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='¿Seguro?';return}
+  try{await rpc('borrar_primo',{p_pin:pin,p_id:b.dataset.del});loadAdmin();loadList()}catch(err){$('#adminMsg').textContent=errText(err)}
+};
+
+loadMe();loadList();
+}
+</script>
+</body>
+</html>
